@@ -1,0 +1,24 @@
+name: TestTodoosBackend Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Deployment environment
+        required: true
+        default: development
+        type: choice
+        options:
+          - development
+          - staging
+          - qa
+          - production
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record dummy deployment
+        run: echo "Deploying TestTodoosBackend to ${{ inputs.environment }}"
